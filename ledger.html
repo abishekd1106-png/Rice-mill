@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>📒 Customer Ledger</h2>
+
+<hr>
+
+<form method="get" action="/ledger" class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <label><b>Customer</b></label>
+
+        <select name="customer_id" class="form-control" required>
+
+            <option value="">Select Customer</option>
+
+            {% for c in customers %}
+
+            <option value="{{ c[0] }}"
+                {% if selected_customer == c[0]|string %}selected{% endif %}>
+
+                {{ c[1] }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+
+        <button class="btn btn-primary">
+
+            🔍 Search
+
+        </button>
+
+    </div>
+
+</form>
+
+{% if ledger %}
+
+<!-- Summary Cards -->
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card bg-primary text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Purchase</h5>
+
+                <h3>₹ {{ "%.2f"|format(total_debit) }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-success text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Payment</h5>
+
+                <h3>₹ {{ "%.2f"|format(total_credit) }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-danger text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Outstanding Balance</h5>
+
+                <h3>₹ {{ "%.2f"|format(closing_balance) }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-primary">
+
+        <tr>
+
+            <th>Date</th>
+            <th>Particular</th>
+            <th class="text-end">Debit</th>
+            <th class="text-end">Credit</th>
+            <th class="text-end">Balance</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for row in ledger %}
+
+        <tr>
+
+            <td>
+
+                {{ row.date.strftime('%d-%m-%Y') if row.date else '' }}
+
+            </td>
+
+            <td>
+
+                {{ row.particular }}
+
+            </td>
+
+            <td class="text-end">
+
+                ₹ {{ "%.2f"|format(row.debit or 0) }}
+
+            </td>
+
+            <td class="text-end">
+
+                ₹ {{ "%.2f"|format(row.credit or 0) }}
+
+            </td>
+
+            <td class="text-end">
+
+                ₹ {{ "%.2f"|format(row.balance or 0) }}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+    <tfoot class="table-light">
+
+        <tr>
+
+            <th colspan="2">TOTAL</th>
+
+            <th class="text-end">
+
+                ₹ {{ "%.2f"|format(total_debit) }}
+
+            </th>
+
+            <th class="text-end">
+
+                ₹ {{ "%.2f"|format(total_credit) }}
+
+            </th>
+
+            <th class="text-end">
+
+                ₹ {{ "%.2f"|format(closing_balance) }}
+
+            </th>
+
+        </tr>
+
+    </tfoot>
+
+</table>
+
+<div class="mt-3">
+
+    <a href="javascript:window.print()" class="btn btn-success">
+
+        🖨 Print Ledger
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

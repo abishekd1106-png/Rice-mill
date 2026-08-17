@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit User</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>✏ Edit User</h2>
+
+    <hr>
+
+    <form action="/users/update/{{ user.id }}" method="post">
+
+        <div class="mb-3">
+
+            <label class="form-label">Full Name</label>
+
+            <input
+                type="text"
+                name="full_name"
+                class="form-control"
+                value="{{ user.full_name }}"
+                required
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">Username</label>
+
+            <input
+                type="text"
+                name="username"
+                class="form-control"
+                value="{{ user.username }}"
+                required
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">Role</label>
+
+            <select
+                name="role"
+                class="form-select"
+                required
+            >
+
+                <option value="ADMIN"
+                    {% if user.role=="ADMIN" %}selected{% endif %}>
+                    ADMIN
+                </option>
+
+                <option value="OPERATOR"
+                    {% if user.role=="OPERATOR" %}selected{% endif %}>
+                    OPERATOR
+                </option>
+
+            </select>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-success">
+
+            💾 Update User
+
+        </button>
+
+        <a
+            href="/users"
+            class="btn btn-secondary">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

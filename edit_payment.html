@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Edit Payment</h1>
+
+<br>
+
+<form method="post" action="/payments/edit/{{ payment[0] }}">
+
+    <label>Payment Date</label>
+
+    <input
+        type="date"
+        name="payment_date"
+        value="{{ payment[1].strftime('%Y-%m-%d') }}"
+        required
+    >
+
+    <label>Customer</label>
+
+    <select name="customer_id" required>
+
+        {% for customer in customers %}
+
+        <option
+            value="{{ customer[0] }}"
+            {% if customer[0] == payment[2] %}selected{% endif %}
+        >
+            {{ customer[1] }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>Amount</label>
+
+    <input
+        type="number"
+        name="amount"
+        step="0.01"
+        value="{{ payment[3] }}"
+        required
+    >
+
+    <label>Payment Type</label>
+
+    <select name="payment_type" required>
+
+        <option value="Cash"
+            {% if payment[4] == 'Cash' %}selected{% endif %}>
+            Cash
+        </option>
+
+        <option value="UPI"
+            {% if payment[4] == 'UPI' %}selected{% endif %}>
+            UPI
+        </option>
+
+        <option value="Bank Transfer"
+            {% if payment[4] == 'Bank Transfer' %}selected{% endif %}>
+            Bank Transfer
+        </option>
+
+        <option value="Cheque"
+            {% if payment[4] == 'Cheque' %}selected{% endif %}>
+            Cheque
+        </option>
+
+    </select>
+
+    <label>Remarks</label>
+
+    <textarea
+        name="remarks"
+        rows="4"
+    >{{ payment[5] }}</textarea>
+
+    <br>
+
+    <button type="submit">
+        Update Payment
+    </button>
+
+    <a href="/payments" class="btn btn-danger">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

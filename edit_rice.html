@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add Rice Deposit</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Add Rice Deposit</h1>
+
+<form action="/rice/edit/{{ deposit.id }}" method="post">
+
+<label>Deposit Date</label>
+
+<input
+type="date"
+name="deposit_date"
+value="{{ deposit.date }}"
+required>
+
+<label>Paddy Purchase</label>
+
+<select name="purchase_id" required>
+
+{% for purchase in purchases %}
+
+<option value="{{ purchase[0] }}"
+{% if purchase[0]==deposit.purchase_id %}selected{% endif %}>
+
+Purchase #{{ purchase[0] }} - {{ purchase[1] }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Total Rice Bags</label>
+
+<input
+type="number"
+name="total_rice_bags"
+value="{{ deposit.bags }}"
+required>
+
+<label>Total Rice Weight</label>
+
+<input
+type="number"
+step="0.01"
+name="total_rice_weight"
+value="{{ deposit.weight }}"
+required>
+
+<label>Broken Rice</label>
+
+<input
+type="number"
+step="0.01"
+name="broken_rice"
+value="{{ deposit.broken }}"
+required>
+
+<label>Husk Weight</label>
+
+<input
+type="number"
+step="0.01"
+name="husk_weight"
+value="{{ deposit.husk }}"
+required>
+
+<label>Bran Weight</label>
+
+<input
+type="number"
+step="0.01"
+name="bran_weight"
+value="{{ deposit.bran }}"
+required>
+
+<label>Remarks</label>
+
+<textarea
+name="remarks"
+rows="4">{{ deposit.remarks }}</textarea>
+
+<br><br>
+
+<button type="submit">
+
+Update Rice Deposit
+
+</button>
+
+<a href="/rice" class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

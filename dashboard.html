@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-start mb-4" style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0%;">
+
+    <!-- LEFT -->
+
+    <div>
+
+        <h2>🏭 {{ company.name }}</h2>
+
+        <h4 class="mt-2">🏠 Dashboard</h4>
+
+        <small>
+            Welcome,
+            <strong>{{ request.session['full_name'] }}</strong>
+        </small>
+
+        <br><br>
+
+        <a href="/logout" class="btn btn-danger">
+            🚪 Logout
+        </a>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="d-flex align-items-start">
+
+        {% if company.logo %}
+
+        <img
+            src="/static/uploads/logo/{{ company.logo }}"
+            width="120"
+            height="120"
+            class="me-3"
+            style="border-radius:10px;object-fit:cover;">
+
+        {% endif %}
+
+        <div style="margin-top:5px;">
+
+            <div><strong>📍 Address</strong></div>
+            <div>{{ company.address }}</div>
+
+            <br>
+
+            <div><strong>📞 Mobile</strong></div>
+            <div>{{ company.mobile }}</div>
+
+            <br>
+
+            <div><strong>📧 Email</strong></div>
+            <div>{{ company.email }}</div>
+
+            <br>
+
+            <div><strong>🌐 Website</strong></div>
+            <div>{{ company.website }}</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<br>
+
+<div class="dashboard-cards">
+
+    <div class="card blue">
+        <h2>{{ customer_count }}</h2>
+        <p>Customers</p>
+    </div>
+
+    <div class="card green">
+        <h2>{{ lorry_count }}</h2>
+        <p>Lorries</p>
+    </div>
+
+    <div class="card orange">
+        <h2>{{ purchase_count }}</h2>
+        <p>Paddy Purchases</p>
+    </div>
+
+    <div class="card purple">
+        <h2>{{ deposit_count }}</h2>
+        <p>Rice Deposits</p>
+    </div>
+
+    <div class="card red">
+        <h2>{{ dispatch_count }}</h2>
+        <p>Rice Dispatches</p>
+    </div>
+
+    <div class="card dark">
+        <h2>₹ {{ payment_total }}</h2>
+        <p>Total Payments</p>
+    </div>
+
+</div>
+
+<br><br>
+
+<h2>Quick Menu</h2>
+
+<div class="menu-grid">
+      
+    
+    <a href="/customers" class="btn btn-primary">👤 Customers</a>
+
+    <a href="/lorries" class="btn btn-primary">🚚 Lorries</a>
+
+    <a href="/varieties" class="btn btn-primary">🌾 Varieties</a>
+
+    <a href="/places" class="btn btn-primary">📍 Places</a>
+
+    <a href="/paddy" class="btn btn-primary">🌾 Paddy Purchase</a>
+
+    <a href="/rice" class="btn btn-success">🍚 Rice Deposit</a>
+
+    <a href="/dispatch" class="btn btn-success">🚛 Rice Dispatch</a>
+
+    <a href="/payments" class="btn btn-warning">💰 Payments</a>
+
+    <a href="/ledger" class="btn btn-success text-white">📒 Customer Ledger</a>
+
+    {% if request.session.get("role") == "ADMIN" %}
+    <a href="/users" class="btn btn-secondary">👥 User Management</a>
+    {% endif %}
+
+    {% if request.session.get("role") == "ADMIN" %}
+    <a href="/company" class="btn btn-warning text-white">🏭 Company Settings</a>
+    {% endif %}
+    
+
+    <a href="/reports" class="btn btn-danger">📊 Reports</a>
+
+</div>
+
+<br><br>
+
+<h2>🛒 Recent Paddy Purchases</h2>
+
+<table>
+
+<tr>
+<th style="text-align:left;">Date</th>
+<th style="text-align:left;">Customer</th>
+<th style="text-align:left;">Variety</th>
+<th style="text-align:right;">Bags</th>
+<th style="text-align:right;">Amount</th>
+</tr>
+
+{% for row in recent_purchases %}
+
+<tr>
+<td style="text-align:left;">{{ row[0] }}</td>
+<td style="text-align:left;">{{ row[1] }}</td>
+<td style="text-align:left;">{{ row[2] }}</td>
+<td style="text-align:right;">{{ row[3] }}</td>
+<td style="text-align:right;">₹ {{ row[4] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<h2>💰 Recent Payments</h2>
+
+<table>
+
+<tr>
+<th style="text-align:left;">Date</th>
+<th style="text-align:left;">Customer</th>
+<th style="text-align:right;">Amount</th>
+<th style="text-align:right;">Payment Type</th>
+</tr>
+
+{% for row in recent_payments %}
+
+<tr>
+<td style="text-align:left;">{{ row[0] }}</td>
+<td style="text-align:left;">{{ row[1] }}</td>
+<td style="text-align:right;">₹ {{ row[2] }}</td>
+<td style="text-align:right;">{{ row[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<h2>📝 Recent Activities</h2>
+
+<div class="activity-box">
+
+<div class="activity-item">
+<div>
+<strong>👤 Customers</strong><br>
+<small>Total Registered</small>
+</div>
+<span>{{ customer_count }}</span>
+</div>
+
+<div class="activity-item">
+<div>
+<strong>🌾 Paddy Purchases</strong><br>
+<small>Total Purchases</small>
+</div>
+<span>{{ purchase_count }}</span>
+</div>
+
+<div class="activity-item">
+<div>
+<strong>🍚 Rice Deposits</strong><br>
+<small>Total Deposits</small>
+</div>
+<span>{{ deposit_count }}</span>
+</div>
+
+<div class="activity-item">
+<div>
+<strong>🚛 Rice Dispatches</strong><br>
+<small>Total Dispatches</small>
+</div>
+<span>{{ dispatch_count }}</span>
+</div>
+
+<div class="activity-item">
+<div>
+<strong>💰 Payments</strong><br>
+<small>Total Collection</small>
+</div>
+<span>₹ {{ payment_total }}</span>
+</div>
+
+</div>
+
+{% endblock %}

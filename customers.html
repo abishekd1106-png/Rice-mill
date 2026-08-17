@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Customers</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .id-col{
+            width:70px;
+            text-align:center;
+        }
+
+        .address-col{
+            max-width:280px;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+        }
+
+        .action-col{
+            width:170px;
+            text-align:center;
+        }
+
+        .action-buttons{
+            display:flex;
+            justify-content:center;
+            gap:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>Customer Management</h2>
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <a href="/dashboard" class="btn btn-secondary">
+                Dashboard
+            </a>
+
+            <a href="/customers/add" class="btn btn-primary">
+                + Add Customer
+            </a>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchCustomer"
+                class="form-control"
+                placeholder="🔍 Search Customer..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <strong>Total Customers :</strong>
+
+        {{ customers|length }}
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-light">
+
+        <tr>
+
+            <th class="id-col">ID</th>
+
+            <th>Name</th>
+
+            <th>Mobile</th>
+
+            <th>Village</th>
+
+            <th>Address</th>
+
+            <th class="action-col">Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="customerTable">
+
+        {% for customer in customers %}
+
+        <tr>
+
+            <td class="id-col">
+
+                {{ customer.id }}
+
+            </td>
+
+            <td>
+
+                {{ customer.name }}
+
+            </td>
+
+            <td>
+
+                {{ customer.mobile }}
+
+            </td>
+
+            <td>
+
+                {{ customer.village }}
+
+            </td>
+
+            <td
+                class="address-col"
+                title="{{ customer.address }}"
+            >
+
+                {{ customer.address }}
+
+            </td>
+
+            <td class="action-col">
+
+                <div class="action-buttons">
+
+                    <a
+                        href="/customers/edit/{{ customer.id }}"
+                        class="btn btn-warning btn-sm"
+                    >
+                        ✏ Edit
+                    </a>
+
+                    <a
+                        href="/customers/delete/{{ customer.id }}"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Are you sure you want to delete this customer?');"
+                    >
+                        🗑 Delete
+                    </a>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchCustomer");
+
+search.addEventListener("keyup",function(){
+
+    let value=this.value.toLowerCase();
+
+    let rows=document.querySelectorAll("#customerTable tr");
+
+    rows.forEach(function(row){
+
+        row.style.display=row.innerText.toLowerCase().includes(value)
+        ? ""
+        : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

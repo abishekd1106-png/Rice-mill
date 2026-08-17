@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Lorry Management</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .id-col{
+            width:70px;
+            text-align:center;
+        }
+
+        .action-col{
+            width:170px;
+            text-align:center;
+        }
+
+        .action-buttons{
+            display:flex;
+            justify-content:center;
+            gap:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>🚚 Lorry Management</h2>
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <a href="/dashboard" class="btn btn-secondary">
+
+                Dashboard
+
+            </a>
+
+            <a href="/lorries/add" class="btn btn-primary">
+
+                + Add Lorry
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchLorry"
+                class="form-control"
+                placeholder="🔍 Search Lorry..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <strong>Total Lorries :</strong>
+
+        {{ lorries|length }}
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-light">
+
+        <tr>
+
+            <th class="id-col">ID</th>
+
+            <th>Lorry Number</th>
+
+            <th>Driver Name</th>
+
+            <th>Driver Mobile</th>
+
+            <th class="action-col">Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="lorryTable">
+
+        {% for lorry in lorries %}
+
+        <tr>
+
+            <td class="id-col">
+
+                {{ lorry.id }}
+
+            </td>
+
+            <td>
+
+                {{ lorry.number }}
+
+            </td>
+
+            <td>
+
+                {{ lorry.driver }}
+
+            </td>
+
+            <td>
+
+                {{ lorry.mobile }}
+
+            </td>
+
+            <td class="action-col">
+
+                <div class="action-buttons">
+
+                    <a
+                        href="/lorries/edit/{{ lorry.id }}"
+                        class="btn btn-warning btn-sm">
+
+                        ✏ Edit
+
+                    </a>
+
+                    {% if request.session.get("role") == "ADMIN" %}
+
+                    <a
+                        href="/lorries/delete/{{ lorry.id }}"
+                        class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this lorry?');">
+
+                        🗑 Delete
+
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchLorry");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#lorryTable tr");
+
+rows.forEach(function(row){
+
+row.style.display=row.innerText.toLowerCase().includes(value)
+
+? ""
+
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Paddy Purchase</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .id-col{
+            width:70px;
+            text-align:center;
+        }
+
+        .action-col{
+            width:170px;
+            text-align:center;
+        }
+
+        .action-buttons{
+            display:flex;
+            justify-content:center;
+            gap:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>🌾 Paddy Purchase Management</h2>
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <a href="/dashboard" class="btn btn-secondary">
+                Dashboard
+            </a>
+
+            <a href="/paddy/add" class="btn btn-primary">
+                + Add Purchase
+            </a>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchPaddy"
+                class="form-control"
+                placeholder="🔍 Search Purchase..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <strong>Total Purchases :</strong>
+
+        {{ purchases|length }}
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-primary">
+
+        <tr>
+
+            <th class="id-col">ID</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Lorry</th>
+            <th>Variety</th>
+            <th>Bags</th>
+            <th>Net Weight</th>
+            <th>Amount</th>
+            <th class="action-col">Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="paddyTable">
+
+        {% for p in purchases %}
+
+        <tr>
+
+            <td class="id-col">{{ p.id }}</td>
+
+            <td>{{ p.date }}</td>
+
+            <td>{{ p.customer }}</td>
+
+            <td>{{ p.lorry }}</td>
+
+            <td>{{ p.variety }}</td>
+
+            <td>{{ p.bags }}</td>
+
+            <td>{{ p.weight }}</td>
+
+            <td>₹ {{ p.amount }}</td>
+
+            <td class="action-col">
+
+                <div class="action-buttons">
+
+                    <a href="/paddy/edit/{{ p.id }}"
+                       class="btn btn-warning btn-sm">
+
+                        ✏ Edit
+
+                    </a>
+                    {% if request.session.get("role") == "ADMIN" %}
+
+                    <a href="/paddy/delete/{{ p.id }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this purchase?')">
+
+                        🗑 Delete
+
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchPaddy");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#paddyTable tr");
+
+rows.forEach(function(row){
+
+row.style.display=row.innerText.toLowerCase().includes(value)
+
+? ""
+
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

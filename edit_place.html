@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Place</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Edit Place</h1>
+
+<form method="post">
+
+<label>Place Name</label>
+
+<input
+type="text"
+name="place_name"
+value="{{ place.name }}"
+required>
+
+<br><br>
+
+<button class="btn btn-warning">
+
+Update
+
+</button>
+
+<a href="/places">
+
+<button
+type="button"
+class="btn btn-secondary">
+
+Cancel
+
+</button>
+
+</a>
+
+</form>
+
+</div>
+
+</body>
+
+</html>
