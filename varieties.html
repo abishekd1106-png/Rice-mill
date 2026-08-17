@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Variety Management</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .id-col{
+            width:70px;
+            text-align:center;
+        }
+
+        .action-col{
+            width:170px;
+            text-align:center;
+        }
+
+        .action-buttons{
+            display:flex;
+            justify-content:center;
+            gap:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>🌾 Variety Management</h2>
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <a href="/dashboard" class="btn btn-secondary">
+
+                Dashboard
+
+            </a>
+
+            <a href="/varieties/add" class="btn btn-primary">
+
+                + Add Variety
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchVariety"
+                class="form-control"
+                placeholder="🔍 Search Variety..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <strong>Total Varieties :</strong>
+
+        {{ varieties|length }}
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-light">
+
+        <tr>
+
+            <th class="id-col">ID</th>
+
+            <th>Variety Name</th>
+
+            <th class="action-col">Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="varietyTable">
+
+        {% for variety in varieties %}
+
+        <tr>
+
+            <td class="id-col">
+
+                {{ variety.id }}
+
+            </td>
+
+            <td>
+
+                {{ variety.name }}
+
+            </td>
+
+            <td class="action-col">
+
+                <div class="action-buttons">
+
+                    <a
+                        href="/varieties/edit/{{ variety.id }}"
+                        class="btn btn-warning btn-sm">
+
+                        ✏ Edit
+
+                    </a>
+
+                    {% if request.session.get("role") == "ADMIN" %}
+
+                    <a
+                        href="/varieties/delete/{{ variety.id }}"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Are you sure you want to delete this variety?');">
+
+                        🗑 Delete
+
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchVariety");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#varietyTable tr");
+
+rows.forEach(function(row){
+
+row.style.display=row.innerText.toLowerCase().includes(value)
+
+? ""
+
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

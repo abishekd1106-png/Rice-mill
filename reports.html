@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📊 Reports</h1>
+
+<form method="get" action="/reports">
+
+<div class="report-filter">
+
+    <div>
+        <label>Report Type</label>
+        <select name="report_type">
+
+            <option value="">Select Report</option>
+
+            <option value="paddy" {% if report_type=="paddy" %}selected{% endif %}>🌾 Paddy Purchase</option>
+
+            <option value="deposit" {% if report_type=="deposit" %}selected{% endif %}>🍚 Rice Deposit</option>
+
+            <option value="dispatch" {% if report_type=="dispatch" %}selected{% endif %}>🚛 Rice Dispatch</option>
+
+            <option value="payment" {% if report_type=="payment" %}selected{% endif %}>💰 Payment</option>
+
+            <option value="customer" {% if report_type=="customer" %}selected{% endif %}>👤 Customer</option>
+
+            <option value="stock" {% if report_type=="stock" %}selected{% endif %}>📦 Stock</option>
+
+        </select>
+    </div>
+
+    <div>
+        <label>From Date</label>
+        <input type="date" name="from_date" value="{{ from_date }}">
+    </div>
+
+    <div>
+        <label>To Date</label>
+        <input type="date" name="to_date" value="{{ to_date }}">
+    </div>
+
+    <div>
+        <label>Customer</label>
+        <select>
+            <option>All Customers</option>
+            {% for c in customers %}
+            <option>{{ c[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label>Variety</label>
+        <select>
+            <option>All Varieties</option>
+            {% for v in varieties %}
+            <option>{{ v[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+</div>
+
+<br>
+
+<button type="submit" class="btn btn-primary">
+    🔍 Generate Report
+</button>
+
+</form>
+
+<hr>
+
+<h2>Report Results</h2>
+
+<table>
+
+{% if report_type=="paddy" %}
+<tr>
+    <th>Date</th>
+    <th>Customer</th>
+    <th>Variety</th>
+    <th>Bags</th>
+    <th>Net Weight</th>
+    <th>Total Amount</th>
+</tr>
+
+{% elif report_type=="deposit" %}
+<tr>
+    <th>Date</th>
+    <th>Rice Bags</th>
+    <th>Total Weight</th>
+    <th>Broken Rice</th>
+    <th>Husk Weight</th>
+    <th>Bran Weight</th>
+</tr>
+
+{% elif report_type=="dispatch" %}
+<tr>
+    <th>Date</th>
+    <th>Customer</th>
+    <th>Vehicle</th>
+    <th>Bags</th>
+    <th>Weight</th>
+    <th>Rate/KG</th>
+    <th>Total Amount</th>
+</tr>
+
+{% elif report_type=="payment" %}
+<tr>
+    <th>Date</th>
+    <th>Customer</th>
+    <th>Amount</th>
+    <th>Payment Type</th>
+    <th>Remarks</th>
+</tr>
+
+{% elif report_type=="customer" %}
+<tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Mobile</th>
+    <th>Village</th>
+    <th>Address</th>
+</tr>
+
+{% elif report_type=="stock" %}
+<tr>
+    <th>Variety</th>
+    <th>Rice Bags</th>
+    <th>Rice Weight (KG)</th>
+    <th>Dispatched (KG)</th>
+    <th>Available (KG)</th>
+</tr>
+{% endif %}
+
+{% if report_data %}
+
+    {% for row in report_data %}
+    <tr>
+        {% for col in row %}
+        <td>{{ col }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+
+{% else %}
+
+<tr>
+
+{% if report_type=="dispatch" %}
+<td colspan="7" style="text-align:center;">No records found.</td>
+
+{% elif report_type=="payment" %}
+<td colspan="5" style="text-align:center;">No records found.</td>
+
+{% elif report_type=="customer" %}
+<td colspan="5" style="text-align:center;">No records found.</td>
+
+{% elif report_type=="stock" %}
+<td colspan="5" style="text-align:center;">No records found.</td>
+
+{% elif report_type=="deposit" %}
+<td colspan="6" style="text-align:center;">No records found.</td>
+
+{% else %}
+<td colspan="6" style="text-align:center;">No records found.</td>
+
+{% endif %}
+
+</tr>
+
+{% endif %}
+
+</table>
+
+<br>
+
+<a href="/export/pdf?report_type={{ report_type }}&from_date={{ from_date }}&to_date={{ to_date }}"
+   class="btn btn-danger">
+
+📄 Export PDF
+
+</a>
+
+<a href="/export/excel?report_type={{ report_type }}&from_date={{ from_date }}&to_date={{ to_date }}"
+   class="btn btn-success">
+
+📊 Export Excel
+
+</a>
+
+<a href="/print?report_type={{ report_type }}&from_date={{ from_date }}&to_date={{ to_date }}"
+   target="_blank"
+   class="btn btn-secondary">
+    🖨 Print
+</a>
+
+{% endblock %}

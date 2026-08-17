@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>User Management</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .id-col{
+            width:70px;
+            text-align:center;
+        }
+
+        .action-col{
+            width:170px;
+            text-align:center;
+        }
+
+        .action-buttons{
+            display:flex;
+            justify-content:center;
+            gap:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>👥 User Management</h2>
+
+    {% if error %}
+
+<div class="alert alert-danger">
+
+    {{ error }}
+
+</div>
+
+{% endif %}
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <a href="/dashboard" class="btn btn-secondary">
+
+                Dashboard
+
+            </a>
+
+            <a href="/users/add" class="btn btn-primary">
+
+                + Add User
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchUser"
+                class="form-control"
+                placeholder="🔍 Search User..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <strong>Total Users :</strong>
+
+        {{ users|length }}
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-primary">
+
+        <tr>
+
+            <th class="id-col">ID</th>
+
+            <th>Full Name</th>
+
+            <th>Username</th>
+
+            <th>Role</th>
+
+            <th class="action-col">Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="userTable">
+
+        {% for user in users %}
+
+        <tr>
+
+            <td class="id-col">
+
+                {{ user.id }}
+
+            </td>
+
+            <td>
+
+                {{ user.name }}
+
+            </td>
+
+            <td>
+
+                {{ user.username }}
+
+            </td>
+
+            <td>
+
+                {% if user.role == "ADMIN" %}
+
+                    <span class="badge bg-danger">ADMIN</span>
+
+                {% else %}
+
+                    <span class="badge bg-success">OPERATOR</span>
+
+                {% endif %}
+
+            </td>
+
+            <td class="action-col">
+
+                <div class="action-buttons">
+
+    <a href="/users/edit/{{ user.id }}" class="btn btn-warning btn-sm">
+        ✏ Edit
+    </a>
+
+    <a href="/users/password/{{ user.id }}" class="btn btn-info btn-sm">
+        🔑 Password
+    </a>
+
+    <a href="/users/delete/{{ user.id }}"
+       class="btn btn-danger btn-sm"
+       onclick="return confirm('Delete this user?');">
+        🗑 Delete
+    </a>
+
+</div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchUser");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#userTable tr");
+
+rows.forEach(function(row){
+
+row.style.display=row.innerText.toLowerCase().includes(value)
+
+? ""
+
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

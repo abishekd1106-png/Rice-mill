@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Stock Management</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .id-col{
+            width:70px;
+            text-align:center;
+        }
+
+        .number-col{
+            text-align:right;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>📦 Stock Management</h2>
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <a href="/dashboard" class="btn btn-secondary">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchStock"
+                class="form-control"
+                placeholder="🔍 Search Variety..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <strong>Total Varieties :</strong>
+
+        {{ stock|length }}
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-primary">
+
+        <tr>
+
+            <th class="id-col">#</th>
+
+            <th>Variety</th>
+
+            <th class="number-col">Rice Bags</th>
+
+            <th class="number-col">Rice Weight (KG)</th>
+
+            <th class="number-col">Dispatched (KG)</th>
+
+            <th class="number-col">Available Stock (KG)</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="stockTable">
+
+        {% for s in stock %}
+
+        <tr>
+
+            <td class="id-col">
+
+                {{ loop.index }}
+
+            </td>
+
+            <td>
+
+                {{ s[0] }}
+
+            </td>
+
+            <td class="number-col">
+
+                {{ s[1] }}
+
+            </td>
+
+            <td class="number-col">
+
+                {{ s[2] }}
+
+            </td>
+
+            <td class="number-col">
+
+                {{ s[3] }}
+
+            </td>
+
+            <td class="number-col">
+
+                <strong>{{ s[4] }}</strong>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchStock");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#stockTable tr");
+
+rows.forEach(function(row){
+
+row.style.display=row.innerText.toLowerCase().includes(value)
+
+? ""
+
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

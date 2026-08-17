@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Rice Deposit Management</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .id-col{
+            width:70px;
+            text-align:center;
+        }
+
+        .action-col{
+            width:170px;
+            text-align:center;
+        }
+
+        .action-buttons{
+            display:flex;
+            justify-content:center;
+            gap:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>🍚 Rice Deposit Management</h2>
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <a href="/dashboard" class="btn btn-secondary">
+                Dashboard
+            </a>
+
+            <a href="/rice/add" class="btn btn-primary">
+                + Add Rice Deposit
+            </a>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchDeposit"
+                class="form-control"
+                placeholder="🔍 Search Rice Deposit..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <strong>Total Deposits :</strong>
+
+        {{ deposits|length }}
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-primary">
+
+        <tr>
+
+            <th class="id-col">ID</th>
+            <th>Date</th>
+            <th>Purchase ID</th>
+            <th>Rice Bags</th>
+            <th>Rice Weight</th>
+            <th>Broken Rice</th>
+            <th>Husk Weight</th>
+            <th>Bran Weight</th>
+            <th class="action-col">Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="depositTable">
+
+        {% for d in deposits %}
+
+        <tr>
+
+            <td class="id-col">{{ d.id }}</td>
+
+            <td>{{ d.date }}</td>
+
+            <td>{{ d.purchase_id }}</td>
+
+            <td>{{ d.bags }}</td>
+
+            <td>{{ d.weight }}</td>
+
+            <td>{{ d.broken }}</td>
+
+            <td>{{ d.husk }}</td>
+
+            <td>{{ d.bran }}</td>
+
+            <td class="action-col">
+
+                <div class="action-buttons">
+
+                    <a
+                        href="/rice/edit/{{ d.id }}"
+                        class="btn btn-warning btn-sm">
+
+                        ✏ Edit
+
+                    </a>
+
+                    {% if request.session.get("role") == "ADMIN" %}
+
+                    <a
+                        href="/rice/delete/{{ d.id }}"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Are you sure you want to delete this rice deposit?')">
+
+                        🗑 Delete
+
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchDeposit");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#depositTable tr");
+
+rows.forEach(function(row){
+
+row.style.display=row.innerText.toLowerCase().includes(value)
+
+? ""
+
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
